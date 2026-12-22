@@ -1,28 +1,7 @@
-import { resolve } from "node:path";
+import { createPayloadConfig, migrationDir } from "./cms/config";
 
-import { sqliteAdapter } from "@payloadcms/db-sqlite";
-import { buildConfig } from "payload";
+const adapterConfig = process.env.PAYLOAD_DATABASE === "d1"
+  ? await import("./cms/cloudflare").then(({ getCloudflareConfig }) => getCloudflareConfig(migrationDir))
+  : await import("./cms/sqlite").then(({ getSQLiteConfig }) => getSQLiteConfig(migrationDir));
 
-import { Users } from "./cms/collections/users";
-
-const secret = process.env.PAYLOAD_SECRET;
-const databaseURL = process.env.DATABASE_URL;
-const cmsDirectory = resolve("src", "cms");
-
-if (!secret || !databaseURL) {
-  throw new Error("Set PAYLOAD_SECRET and DATABASE_URL before starting Payload.");
-}
-
-export default buildConfig({
-  admin: { user: Users.slug },
-  collections: [Users],
-  db: sqliteAdapter({
-    client: { url: databaseURL },
-    migrationDir: resolve(cmsDirectory, "migrations"),
-  }),
-  graphQL: { disable: true },
-  secret,
-  typescript: {
-    outputFile: resolve(cmsDirectory, "payload-types.ts"),
-  },
-});
+export default createPayloadConfig(adapterConfig);

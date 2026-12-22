@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shahab-zehtabchi-website",
+  "account_id": "d7c054647d227c7e6e04591685b9a9c7",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "D1",
+      "database_name": "shahab-zehtabchi-db",
+      "database_id": "c285daed-c02c-42ae-8387-f6e3f165b1bb",
+      "remote": true
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "shahab-zehtabchi-media",
+      "remote": true
+    }
+  ]
+}

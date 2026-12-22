@@ -12,11 +12,16 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "payload": "payload"
+    "payload": "payload",
+    "worker:build": "node scripts/build-worker.mjs",
+    "worker:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "1.21.2",
+    "@payloadcms/db-d1-sqlite": "3.97.0",
     "@payloadcms/db-sqlite": "3.97.0",
     "@payloadcms/next": "3.97.0",
+    "@payloadcms/storage-r2": "3.97.0",
     "graphql": "16.15.0",
     "next": "16.5.2",
     "payload": "3.97.0",
@@ -31,6 +36,7 @@
     "eslint": "^9.0.0",
     "eslint-config-next": "16.5.2",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "wrangler": "4.164.0"
   }
 }
