@@ -13,7 +13,7 @@ declare global {
 export function cloudflareStorage(env: CloudflareEnv, migrationDir: string): Pick<Config, "db" | "plugins"> {
   return {
     db: sqliteD1Adapter({ binding: env.D1, migrationDir, push: false }),
-    plugins: [r2Storage({ bucket: env.R2, collections: { media: true } })],
+    plugins: [r2Storage({ bucket: env.R2, collections: { media: true, fonts: { prefix: "fonts" } } })],
   };
 }
 

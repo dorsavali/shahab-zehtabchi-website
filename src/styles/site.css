@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+:root {
+  --site-background: #fafafa;
+  --site-text: #131313;
+  --site-default-font-family: "Courier New", Courier, monospace;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--site-background);
+  color: var(--site-text);
+  font-family: var(--site-font-family, var(--site-default-font-family));
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --site-background: #ffffff;
+  }
+}

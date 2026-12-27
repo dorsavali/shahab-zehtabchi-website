@@ -3,6 +3,7 @@
 /.open-next/
 /.wrangler/
 /media/
+/fonts/
 /out/
 /build/
 .env*

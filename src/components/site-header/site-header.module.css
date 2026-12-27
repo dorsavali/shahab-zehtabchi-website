@@ -1,0 +1,145 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 80px;
+  padding-inline: 12px;
+  background: var(--site-background);
+}
+
+.overlay {
+  position: absolute;
+  inset-inline: 0;
+  background: transparent;
+}
+
+.desktopNavigation {
+  display: none;
+}
+
+.desktopNavigation,
+.mobileNavigation {
+  font-family: var(--site-menu-font-family, var(--site-font-family, var(--site-default-font-family)));
+}
+
+.iconButton {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.iconButton:focus-visible,
+.header a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(64px, 16dvh, 132px) 25px clamp(36px, 9dvh, 74px);
+  overflow: auto;
+  background: var(--site-background);
+  color: #777;
+}
+
+.menu[open] {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] {
+    animation: menu-in 160ms ease-out;
+  }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+:global(body):has(.menu[open]) {
+  overflow: hidden;
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 12px;
+}
+
+.mobileNavigation {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.mobileNavigation ul {
+  display: grid;
+  gap: clamp(15px, 4.4dvh, 36px);
+}
+
+.mobileNavigation a[aria-current] {
+  color: #595959;
+  font-weight: 600;
+}
+
+.header a:hover {
+  color: var(--site-text);
+}
+
+.credit {
+  position: absolute;
+  inset-inline: 20px;
+  bottom: max(clamp(16px, 5dvh, 42px), env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+@media (max-height: 340px) {
+  .credit {
+    position: static;
+    margin-top: 20px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .header {
+    justify-content: center;
+    min-height: clamp(76px, 6.15vw, 118px);
+  }
+
+  .desktopNavigation {
+    display: block;
+    color: #505050;
+    font-size: clamp(17px, 1.25vw, 24px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .desktopNavigation ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(35px, 4vw, 77px);
+  }
+
+  .menuButton {
+    display: none;
+  }
+}
