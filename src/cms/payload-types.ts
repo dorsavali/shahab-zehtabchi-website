@@ -70,6 +70,8 @@ export interface Config {
     users: User;
     media: Media;
     fonts: Font;
+    'work-categories': WorkCategory;
+    works: Work;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,6 +82,8 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     fonts: FontsSelect<false> | FontsSelect<true>;
+    'work-categories': WorkCategoriesSelect<false> | WorkCategoriesSelect<true>;
+    works: WorksSelect<false> | WorksSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -91,10 +95,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'home-videos': HomeVideo;
+    about: About;
     'site-typography': SiteTypography;
   };
   globalsSelect: {
     'home-videos': HomeVideosSelect<false> | HomeVideosSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
     'site-typography': SiteTypographySelect<false> | SiteTypographySelect<true>;
   };
   locale: null;
@@ -195,6 +201,59 @@ export interface Font {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "work-categories".
+ */
+export interface WorkCategory {
+  id: number;
+  _order?: string | null;
+  title: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works".
+ */
+export interface Work {
+  id: number;
+  _order?: string | null;
+  title: string;
+  category?: (number | null) | WorkCategory;
+  published?: boolean | null;
+  detailTitle?: string | null;
+  /**
+   * Add and reorder as many image or text rows as you need.
+   */
+  content?:
+    | {
+        image?: (number | null) | Media;
+        /**
+         * Optional. Use the same crop as the original. The site uses the original when this is empty.
+         */
+        displayImage?: (number | null) | Media;
+        text?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -228,6 +287,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'fonts';
         value: number | Font;
+      } | null)
+    | ({
+        relationTo: 'work-categories';
+        value: number | WorkCategory;
+      } | null)
+    | ({
+        relationTo: 'works';
+        value: number | Work;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -336,6 +403,37 @@ export interface FontsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "work-categories_select".
+ */
+export interface WorkCategoriesSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works_select".
+ */
+export interface WorksSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  category?: T;
+  published?: T;
+  detailTitle?: T;
+  content?:
+    | T
+    | {
+        image?: T;
+        displayImage?: T;
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -393,6 +491,45 @@ export interface HomeVideo {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  about?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  contact?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-typography".
  */
 export interface SiteTypography {
@@ -415,6 +552,17 @@ export interface SiteTypography {
 export interface HomeVideosSelect<T extends boolean = true> {
   leftVideo?: T;
   rightVideo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  about?: T;
+  contact?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

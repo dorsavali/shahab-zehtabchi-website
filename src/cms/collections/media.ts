@@ -13,6 +13,34 @@ export const Media: CollectionConfig = {
         req,
       });
       const videoIds = [leftVideo, rightVideo].filter((id) => typeof id === "number");
+      const filename = req.routeParams?.filename;
+      if (typeof filename === "string") {
+        const { docs: [file] } = await req.payload.find({
+          collection: "media",
+          depth: 0,
+          limit: 1,
+          overrideAccess: true,
+          req,
+          select: { filename: true },
+          where: { filename: { equals: filename } },
+        });
+        if (file && !videoIds.includes(file.id)) {
+          const { totalDocs } = await req.payload.count({
+            collection: "works",
+            overrideAccess: true,
+            req,
+            where: {
+              published: { equals: true },
+              category: { exists: true },
+              or: [
+                { "content.image": { equals: file.id } },
+                { "content.displayImage": { equals: file.id } },
+              ],
+            },
+          });
+          if (totalDocs > 0) videoIds.push(file.id);
+        }
+      }
       return videoIds.length ? { id: { in: videoIds } } : false;
     },
   },

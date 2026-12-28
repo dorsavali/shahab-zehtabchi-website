@@ -1,30 +1,30 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 import styles from "./site-header.module.css";
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "Works", href: "/#works", current: true },
-  { label: "About" },
-  { label: "Contact" },
+  { label: "Works", href: "/works" },
+  { label: "About", href: "/about" },
 ];
 
-function SiteNavigation({ mobile, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
+function SiteNavigation({ current, mobile, onNavigate }: {
+  current: string;
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
   return (
     <nav aria-label="Main navigation" className={mobile ? styles.mobileNavigation : styles.desktopNavigation}>
       <ul>
-        {navigation.map(({ label, href, current }) => (
+        {navigation.map(({ label, href }) => (
           <li key={label}>
-            {href ? (
-              <a href={href} aria-current={current ? "page" : undefined} onClick={onNavigate}>
-                {label}
-              </a>
-            ) : (
-              <span aria-disabled="true">{label}</span>
-            )}
+            <Link href={href} aria-current={current === label ? "page" : undefined} onClick={onNavigate}>
+              {label}
+            </Link>
           </li>
         ))}
       </ul>
@@ -32,7 +32,10 @@ function SiteNavigation({ mobile, onNavigate }: { mobile?: boolean; onNavigate?:
   );
 }
 
-export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+export function SiteHeader({ current = "Home", overlay = false }: {
+  current?: "Home" | "Works" | "About";
+  overlay?: boolean | "desktop";
+}) {
   const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -48,8 +51,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const closeMenu = () => menu.current?.close();
 
   return (
-    <header className={overlay ? `${styles.header} ${styles.overlay}` : styles.header}>
-      <SiteNavigation />
+    <header className={`${styles.header} ${overlay === "desktop" ? styles.desktopOverlay : overlay ? styles.overlay : ""}`}>
+      <SiteNavigation current={current} />
 
       <button
         type="button"
@@ -67,7 +70,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <Image src="/icons/exit.svg" alt="" width={24} height={22} />
         </button>
 
-        <SiteNavigation mobile onNavigate={closeMenu} />
+        <SiteNavigation current={current} mobile onNavigate={closeMenu} />
         <p className={styles.credit}>Shahab Zehtabchi | 2027</p>
       </dialog>
     </header>

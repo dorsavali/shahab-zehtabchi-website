@@ -15,7 +15,7 @@ function videoField(name: string, label: string): UploadField {
 
 export const HomeVideos: GlobalConfig = {
   slug: "home-videos",
-  label: "Home Videos",
+  label: "Home",
   admin: { group: "Site" },
   fields: [
     videoField("leftVideo", "Left video"),

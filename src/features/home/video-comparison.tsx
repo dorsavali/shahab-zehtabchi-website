@@ -2,6 +2,8 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
+import { SplitControl } from "@/components/split-control/split-control";
+
 import styles from "./video-comparison.module.css";
 
 export function VideoComparison({
@@ -41,17 +43,11 @@ export function VideoComparison({
       <div className={styles.left}>
         {leftSrc && <video ref={leftVideo} className={styles.video} src={leftSrc} muted loop playsInline preload="metadata" />}
       </div>
-      <div className={styles.divider} aria-hidden="true" />
-      <input
-        className={styles.slider}
-        type="range"
-        min="0"
-        max="100"
-        step="0.5"
+      <SplitControl
         value={split}
-        aria-label="Amount of the left video shown"
-        aria-valuetext={`${Math.round(split)}% left video`}
-        onChange={(event) => setSplit(event.currentTarget.valueAsNumber)}
+        label="Amount of the left video shown"
+        valueText={`${Math.round(split)}% left video`}
+        onChange={setSplit}
       />
     </main>
   );
