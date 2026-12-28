@@ -17,6 +17,7 @@
     "worker:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@noble/hashes": "2.0.1",
     "@opennextjs/cloudflare": "1.21.2",
     "@payloadcms/db-d1-sqlite": "3.97.0",
     "@payloadcms/db-sqlite": "3.97.0",
