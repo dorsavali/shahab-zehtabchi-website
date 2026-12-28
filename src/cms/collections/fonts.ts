@@ -25,6 +25,17 @@ export const Fonts: CollectionConfig = {
     displayPreview: false,
   },
   hooks: {
+    beforeOperation: [({ operation, req }) => {
+      if (operation !== "create" && operation !== "update") return;
+      const file = req.file;
+      if (!file || file.data.length < 4) return;
+
+      // Some browsers submit these fonts as application/octet-stream.
+      // Payload checks the file contents and the validation hook checks the font tables.
+      const signature = file.data.readUInt32BE(0);
+      if (signature === 0x00010000) file.mimetype = "font/ttf";
+      if (signature === 0x774f4632) file.mimetype = "font/woff2";
+    }],
     beforeValidate: [({ data, req }) => {
       if (!req.file || !data) return data;
 
