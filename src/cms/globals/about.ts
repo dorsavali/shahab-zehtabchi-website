@@ -6,6 +6,6 @@ export const About: GlobalConfig = {
   admin: { group: "Site" },
   fields: [
     { name: "about", type: "richText", label: "About" },
-    { name: "contact", type: "richText", hidden: true },
+    { name: "contact", type: "richText", label: "Contact" },
   ],
 };

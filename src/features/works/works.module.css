@@ -63,7 +63,7 @@
   gap: 15px;
   flex: 0 1 auto;
   min-height: calc(var(--collapse-size) / 2);
-  padding-bottom: calc(30px + var(--collapse-size) / 2);
+  padding-bottom: calc(var(--collapse-size) / 2 - 6px);
   border-bottom: 1px solid currentColor;
   overflow: hidden auto;
   overscroll-behavior-y: contain;
